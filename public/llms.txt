@@ -1,0 +1,11 @@
+# Fundzheko Chauke, Backend Developer
+
+Personal portfolio of Fundzheko Chauke, a backend developer and Computer Science student at TUT (Tshwane University of Technology), based in South Africa. Works with Python, FastAPI and PostgreSQL.
+
+## Main sections
+
+- Projects: CyberMail, an email cybersecurity threat detection system, and its Paystack billing module
+- Experience: backend developer on a work-integrated learning placement at Telemedia
+- Skills: Python, SQL, FastAPI, PostgreSQL
+- GitHub: https://github.com/FUNDZHEKO-CHAUKE
+- Email: fundzhekoc@gmail.com

@@ -1,0 +1,624 @@
+---
+// The first screen of the page: "Hi, I'm Fundzheko Chauke. Welcome to my
+// portfolio", with a soft blush glow behind it. The name slides up line by line
+// from behind a mask, and the photo drops from above on a thread and swings to
+// rest. Scrolling down leads into About me.
+// Content: `intro` in src/data/content.ts.
+import Icon from "./Icon.astro";
+import Picture from "./Picture.astro";
+import { intro as copy } from "../data/content";
+---
+
+<section class="intro" aria-labelledby="intro-name" data-intro>
+  <div class="intro__aurora" aria-hidden="true">
+    <span class="intro__glow intro__glow--a"></span>
+    <span class="intro__glow intro__glow--b"></span>
+    <span class="intro__glow intro__glow--c"></span>
+  </div>
+
+  <div class="wrap intro__frame">
+    <div class="intro__centre">
+      <div class="intro__hello">
+        <p class="intro__greeting"><span class="intro__line"><span class="intro__word" style="--d: 120ms">{copy.greeting}</span></span></p>
+        <h1 class="intro__name" id="intro-name" aria-label={`${copy.firstName} ${copy.lastName}, ${copy.role}`}>
+          <span class="intro__line" aria-hidden="true"><span class="intro__word" style="--d: 200ms">{copy.firstName}</span></span>
+          <span class="intro__line" aria-hidden="true"><span class="intro__word intro__word--outline" style="--d: 380ms">{copy.lastName}<span class="intro__dot">.</span></span></span>
+        </h1>
+        <p class="intro__welcome intro__fade" style="--d: 620ms">{copy.welcome}</p>
+      </div>
+
+      <div class="intro__swing" aria-hidden="true">
+        <div class="intro__drop">
+          <span class="lanyard" aria-hidden="true">
+            <span class="lanyard__strap lanyard__strap--left"></span>
+            <span class="lanyard__strap lanyard__strap--right"></span>
+          </span>
+          <svg class="lanyard__clip" viewBox="0 0 40 84" width="40" height="84" aria-hidden="true">
+            <defs>
+              <linearGradient id="lanyard-metal" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#a1a1aa" />
+                <stop offset="0.35" stop-color="#f4f4f5" />
+                <stop offset="0.5" stop-color="#ffffff" />
+                <stop offset="0.7" stop-color="#d4d4d8" />
+                <stop offset="1" stop-color="#8b8b94" />
+              </linearGradient>
+              <!-- the part of the clasp in front of the tab, down to the middle of the slot -->
+              <clipPath id="lanyard-front">
+                <rect x="0" y="0" width="40" height="63.25" />
+              </clipPath>
+              <g id="lanyard-clasp">
+                <path d="M20 32C29 32 32 42 30.5 51.5 29 61 24.5 67 19 67 13.5 67 10.5 61.5 11 54 11.5 46 14 38 20 32Z" fill="none" stroke="#71717a" stroke-width="5.4" />
+                <path d="M20 32C29 32 32 42 30.5 51.5 29 61 24.5 67 19 67 13.5 67 10.5 61.5 11 54 11.5 46 14 38 20 32Z" fill="none" stroke="url(#lanyard-metal)" stroke-width="3.6" />
+              </g>
+            </defs>
+            <!-- back of the clasp, seen through the slot (darker: it is behind the tab) -->
+            <use href="#lanyard-clasp" class="lanyard__clasp-back" />
+            <!-- the photo's tab, with a punched slot the clasp hooks through -->
+            <path class="lanyard__tab" fill-rule="evenodd" d="M1 77V61Q1 56 6 56H34Q39 56 39 61V77ZM9 60.5H31A2.75 2.75 0 0 1 31 66H9A2.75 2.75 0 0 1 9 60.5Z" />
+            <path class="lanyard__tab-edge" d="M1 73V61Q1 56 6 56H34Q39 56 39 61V73" fill="none" />
+            <path class="lanyard__slot-edge" d="M9 60.5H31A2.75 2.75 0 0 1 31 66H9A2.75 2.75 0 0 1 9 60.5Z" fill="none" />
+            <g class="lanyard__metal" clip-path="url(#lanyard-front)">
+              <!-- crimp where the two straps are joined -->
+              <rect x="1" y="1" width="38" height="14" rx="3" fill="url(#lanyard-metal)" stroke="#71717a" stroke-width="1" />
+              <path d="M5 6H35M5 10H35" stroke="#a1a1aa" stroke-width="0.8" />
+              <!-- swivel and ring -->
+              <rect x="17" y="15" width="6" height="5" fill="url(#lanyard-metal)" stroke="#71717a" stroke-width="0.8" />
+              <circle cx="20" cy="25.5" r="5.5" fill="none" stroke="#71717a" stroke-width="4.6" />
+              <circle cx="20" cy="25.5" r="5.5" fill="none" stroke="url(#lanyard-metal)" stroke-width="3" />
+              <!-- lobster clasp -->
+              <use href="#lanyard-clasp" />
+              <path d="M12.5 47L17 41" stroke="#71717a" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+          </svg>
+          <div class="intro__photo">
+            <Picture
+              src={copy.photo}
+              alt=""
+              widths={[480, 640]}
+              width={709}
+              height={709}
+              sizes="(min-width: 48rem) 26rem, 90vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro__bottom">
+      <div class="intro__role intro__fade" style="--d: 700ms">
+        <span>{copy.role}</span>
+        <span class="intro__meta">{copy.place}</span>
+      </div>
+      <a href="#about" class="intro__scroll intro__fade" style="--d: 900ms">
+        {copy.scrollLabel}
+        <span class="intro__scroll-icon"><Icon name="arrow-down" /></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // Why: the first screen should play in one smooth go, not start while the
+  // photo or fonts are still arriving. Animations are held (see .intro below)
+  // until the photo is decoded and the fonts are loaded, with a time limit so
+  // a slow connection never leaves the screen empty.
+  (function () {
+    var intro = document.querySelector("[data-intro]");
+    if (!intro) return;
+    var go = function () { intro.classList.add("is-ready"); };
+    var img = intro.querySelector(".intro__photo img");
+    var photo = img && img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.race([
+      Promise.all([photo, fonts]),
+      new Promise(function (resolve) { setTimeout(resolve, 1500); }),
+    ]).then(function () { requestAnimationFrame(go); });
+  })();
+</script>
+
+
+<style>
+  /* Held until the photo and fonts are ready (script above), then everything
+     plays from the start together. Without JavaScript nothing is held. */
+  :global(.js) .intro:not(.is-ready),
+  :global(.js) .intro:not(.is-ready) * {
+    animation-play-state: paused !important;
+  }
+
+  .intro {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  /* Three large, very soft blush glows drifting slowly. */
+  .intro__aurora {
+    position: absolute;
+    inset: -20%;
+    filter: blur(110px);
+    /* Fade the glow out before the section ends, so it melts into About me. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 82%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 82%);
+    opacity: 0;
+    animation: intro-fade-in 1200ms ease-out forwards;
+    pointer-events: none;
+  }
+
+  .intro__glow {
+    position: absolute;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+  }
+
+  .intro__glow--a {
+    top: 30%;
+    left: 45%;
+    width: 46vmax;
+    height: 46vmax;
+    background: var(--sage-soft);
+    opacity: 0.9;
+    animation: intro-drift-a 6s ease-in-out infinite alternate;
+  }
+
+  .intro__glow--b {
+    top: 50%;
+    left: 15%;
+    width: 38vmax;
+    height: 38vmax;
+    background: var(--sage-blush);
+    animation: intro-drift-b 7s ease-in-out infinite alternate;
+  }
+
+  .intro__glow--c {
+    top: 10%;
+    left: 65%;
+    width: 30vmax;
+    height: 30vmax;
+    background: var(--sage-baby);
+    opacity: 0.25;
+    animation: intro-drift-c 8s ease-in-out infinite alternate;
+  }
+
+  .intro__frame {
+    position: relative;
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    grid-template-rows: 1fr auto;
+    gap: 2rem;
+    padding-top: calc(var(--header-h) + 1rem);
+    padding-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  /* Scrolling away: the words float up and fade, the photo sinks and shrinks.
+     --intro-p (0 to 1) is set by the scroll script in Base.astro. */
+  .intro__hello {
+    translate: 0 calc(var(--intro-p, 0) * -14vh);
+    opacity: calc(1 - var(--intro-p, 0) * 1.4);
+  }
+
+  .intro__swing {
+    translate: 0 calc(var(--intro-p, 0) * 16vh);
+    scale: calc(1 - var(--intro-p, 0) * 0.18);
+  }
+
+  .intro__bottom {
+    opacity: calc(1 - var(--intro-p, 0) * 2.2);
+  }
+
+  .intro__centre {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(2.25rem, 6vw, 2.5rem);
+  }
+
+  .intro__hello {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+  }
+
+  .intro__greeting {
+    margin: 0;
+    color: var(--sage-text);
+    font-size: clamp(1.4rem, 1rem + 2vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .intro__name {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(3.4rem, 1.5rem + 9vw, 10rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  .intro__welcome {
+    margin: 0.5rem 0 0;
+    color: var(--ink-muted);
+    font-size: clamp(1.6rem, 1rem + 2.4vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  /* Each line is a mask; the word slides up from behind it. Only the top and
+     bottom are masked: with the tight letter-spacing the last letter's curve
+     draws slightly past the line box, and clipping the sides cut it off. */
+  .intro__line {
+    display: block;
+    padding-bottom: 0.06em;
+    clip-path: inset(0 -0.25em);
+  }
+
+  .intro__word {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: intro-rise 1000ms var(--ease-out) var(--d, 0ms) forwards;
+  }
+
+  .intro__word--outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+  }
+
+  .intro__dot {
+    color: var(--sage-hot);
+    -webkit-text-stroke: 0;
+  }
+
+  /* The photo hangs on a thread from above the screen. The outer element swings
+     like a pendulum around the top of the thread; the inner one drops in. */
+  .intro__swing {
+    --thread: 120vh;
+    --k: 0.72;
+    position: relative;
+    flex-shrink: 0;
+    align-self: center;
+    margin-top: calc(6.97rem * var(--k));
+    transform-origin: 50% calc(var(--thread) * -1);
+    /* Swings after the drop, each swing smaller, then glides to rest. */
+    animation: intro-swing 4200ms linear 1050ms both;
+  }
+
+  .intro__drop {
+    position: relative;
+    transform: translateY(-130vh);
+    animation: intro-drop 1500ms linear 300ms forwards;
+  }
+
+  /* Name-tag lanyard: two woven black straps printed with the name come down
+     in a narrow V (as if from around a neck above the screen), joined by a
+     metal crimp, with a swivel ring and lobster clasp holding the photo. */
+  .lanyard {
+    position: absolute;
+    bottom: calc(100% + (6.12rem - 0.4rem) * var(--k));
+    left: 50%;
+    width: 0;
+    height: var(--thread);
+  }
+
+  .lanyard__strap {
+    position: absolute;
+    bottom: 0;
+    width: calc(1.6rem * var(--k));
+    height: 100%;
+    border-radius: 2px;
+    background:
+      /* printed name, repeating down the strap */
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='170'><text x='13' y='85' transform='rotate(-90 13 85)' text-anchor='middle' dominant-baseline='central' font-family='Arial, sans-serif' font-size='9.5' font-weight='700' letter-spacing='2' fill='%23b7c9b0'>FUNDZHEKO %E2%99%A5 CHAUKE</text></svg>") center top / 100% calc(10.46rem * var(--k)) repeat-y,
+      /* stitched edges */
+      linear-gradient(90deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 2.5px, rgb(255 255 255 / 0.35) 2.5px 3px, transparent 3px calc(100% - 3px), rgb(255 255 255 / 0.35) calc(100% - 3px) calc(100% - 2.5px), transparent calc(100% - 2.5px) calc(100% - 1px), rgb(0 0 0 / 0.14) calc(100% - 1px)),
+      /* woven texture */
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
+      linear-gradient(90deg, #26262a, var(--ink) 45%, #1f1f23);
+    box-shadow: 0 3px 8px rgb(24 24 27 / 0.3);
+    transform-origin: 50% 100%;
+  }
+
+  .lanyard__strap--left {
+    left: calc(-1.55rem * var(--k));
+    transform: rotate(-6deg);
+  }
+
+  .lanyard__strap--right {
+    left: calc(-0.05rem * var(--k));
+    transform: rotate(6deg);
+  }
+
+  .lanyard__clip {
+    position: absolute;
+    /* y = 72 in the drawing is the top of the photo; the tab overlaps its rim. */
+    top: calc(6.12rem * var(--k) * -1);
+    left: 50%;
+    z-index: 2;
+    width: calc(3.4rem * var(--k));
+    height: calc(7.14rem * var(--k));
+    overflow: visible;
+    transform: translateX(-50%);
+  }
+
+  /* Only the metal casts a shadow, so the tab joins the photo's rim seamlessly. */
+  .lanyard__metal {
+    filter: drop-shadow(0 3px 4px rgb(24 24 27 / 0.25));
+  }
+
+  .lanyard__clasp-back {
+    filter: brightness(0.62);
+  }
+
+  .lanyard__tab {
+    fill: var(--paper);
+  }
+
+  .lanyard__tab-edge {
+    stroke: var(--sage-baby);
+    stroke-width: 1.4;
+  }
+
+  /* Rim of the punched slot: a soft inner shadow along its top edge. */
+  .lanyard__slot-edge {
+    stroke: rgb(63 99 71 / 0.28);
+    stroke-width: 0.9;
+  }
+
+  /* White rim and baby-pink ring, like the About me portrait. */
+  .intro__photo {
+    width: min(15rem, 62vw, 30svh);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 8px solid var(--paper);
+    border-radius: 50%;
+    background: var(--paper-muted);
+    box-shadow: 0 0 0 2px var(--sage-baby), var(--shadow-strong);
+  }
+
+  .intro__photo :global(picture) {
+    display: block;
+    height: 100%;
+  }
+
+  .intro__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transform: scale(1.12);
+    animation: intro-settle 1800ms var(--ease-out) 900ms forwards;
+  }
+
+  .intro__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .intro__role {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+    font-weight: 500;
+  }
+
+  .intro__meta {
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .intro__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .intro__scroll-icon {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid rgb(24 24 27 / 0.14);
+    border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 0.7);
+    font-size: 1.1rem;
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .intro__scroll-icon :global(svg) {
+    animation: intro-nudge 1800ms ease-in-out 1600ms infinite;
+  }
+
+  .intro__scroll:hover .intro__scroll-icon {
+    border-color: rgb(24 24 27 / 0.3);
+    background: #ffffff;
+  }
+
+  .intro__fade {
+    opacity: 0;
+    animation: intro-fade-up 900ms var(--ease-out) var(--d, 0ms) forwards;
+  }
+
+  @media (min-width: 48rem) {
+    .intro__centre {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Room above the photo for the clasp and a good length of the name strap,
+       so it shows below the nav bar even on short laptop screens; the photo
+       shrinks with the screen height to make that room. */
+    .intro__swing {
+      --k: 1;
+      align-self: auto;
+      margin-top: 9rem;
+    }
+
+    .intro__photo {
+      width: min(26rem, 34vw, 100svh - 25rem);
+    }
+  }
+
+  /* Short phones (e.g. 375 x 667): tighter spacing so the whole first screen fits. */
+  @media (max-width: 47.99rem) and (max-height: 720px) {
+    .intro__frame {
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+    }
+
+    .intro__centre {
+      gap: 1.5rem;
+    }
+
+    .intro__swing {
+      --k: 0.62;
+    }
+
+    .intro__photo {
+      width: min(15rem, 62vw, 27svh);
+    }
+
+    .intro__hello {
+      gap: 0.4rem;
+    }
+  }
+
+  /* Very small phones (e.g. 320 x 568). */
+  @media (max-width: 47.99rem) and (max-height: 620px) {
+    .intro__photo {
+      width: min(15rem, 62vw, 24svh);
+    }
+
+    .intro__swing {
+      --k: 0.55;
+    }
+
+    .intro__name {
+      font-size: 2.8rem;
+    }
+
+    .intro__greeting {
+      font-size: 1.2rem;
+    }
+
+    .intro__welcome {
+      margin-top: 0.25rem;
+      font-size: 1.3rem;
+    }
+  }
+
+  @keyframes intro-rise { to { transform: translateY(0); } }
+  @keyframes intro-fade-in { to { opacity: 1; } }
+  @keyframes intro-fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes intro-nudge { 50% { transform: translateY(4px); } }
+  /* Free fall: it speeds up like gravity, the thread snaps taut (a small
+     stretch past the rest point), then it bounces back up and settles. */
+  @keyframes intro-drop {
+    0% { transform: translateY(-130vh) rotate(-4deg); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+    42% { transform: translateY(14px) rotate(0deg) scaleY(1.04); animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1); }
+    58% { transform: translateY(-34px) scaleY(1); animation-timing-function: cubic-bezier(0.55, 0, 0.7, 0.4); }
+    72% { transform: translateY(6px); animation-timing-function: ease-out; }
+    84% { transform: translateY(-8px); animation-timing-function: ease-in-out; }
+    100% { transform: translateY(0); }
+  }
+  /* A real damped pendulum (each swing smaller than the last), sampled
+     finely so it glides to a stop with no visible jolt. */
+  @keyframes intro-swing {
+    0% { transform: rotate(0.000deg); }
+    2% { transform: rotate(0.659deg); }
+    4% { transform: rotate(1.632deg); }
+    6% { transform: rotate(2.168deg); }
+    8% { transform: rotate(2.106deg); }
+    10% { transform: rotate(1.559deg); }
+    12% { transform: rotate(0.738deg); }
+    14% { transform: rotate(-0.129deg); }
+    16% { transform: rotate(-0.850deg); }
+    18% { transform: rotate(-1.299deg); }
+    20% { transform: rotate(-1.426deg); }
+    22% { transform: rotate(-1.252deg); }
+    24% { transform: rotate(-0.858deg); }
+    26% { transform: rotate(-0.352deg); }
+    28% { transform: rotate(0.148deg); }
+    30% { transform: rotate(0.545deg); }
+    32% { transform: rotate(0.775deg); }
+    34% { transform: rotate(0.819deg); }
+    36% { transform: rotate(0.695deg); }
+    38% { transform: rotate(0.452deg); }
+    40% { transform: rotate(0.157deg); }
+    42% { transform: rotate(-0.125deg); }
+    44% { transform: rotate(-0.340deg); }
+    46% { transform: rotate(-0.455deg); }
+    48% { transform: rotate(-0.463deg); }
+    50% { transform: rotate(-0.379deg); }
+    52% { transform: rotate(-0.232deg); }
+    54% { transform: rotate(-0.063deg); }
+    56% { transform: rotate(0.093deg); }
+    58% { transform: rotate(0.205deg); }
+    60% { transform: rotate(0.258deg); }
+    62% { transform: rotate(0.252deg); }
+    64% { transform: rotate(0.197deg); }
+    66% { transform: rotate(0.112deg); }
+    68% { transform: rotate(0.020deg); }
+    70% { transform: rotate(-0.060deg); }
+    72% { transform: rotate(-0.112deg); }
+    74% { transform: rotate(-0.132deg); }
+    76% { transform: rotate(-0.122deg); }
+    78% { transform: rotate(-0.089deg); }
+    80% { transform: rotate(-0.045deg); }
+    82% { transform: rotate(-0.003deg); }
+    84% { transform: rotate(0.030deg); }
+    86% { transform: rotate(0.047deg); }
+    88% { transform: rotate(0.049deg); }
+    90% { transform: rotate(0.040deg); }
+    92% { transform: rotate(0.024deg); }
+    94% { transform: rotate(0.009deg); }
+    96% { transform: rotate(-0.001deg); }
+    98% { transform: rotate(-0.003deg); }
+    100% { transform: rotate(0.000deg); }
+  }
+  @keyframes intro-settle { to { transform: scale(1); } }
+  @keyframes intro-drift-a { to { transform: translate(-12vmax, 6vmax) scale(1.1); } }
+  @keyframes intro-drift-b { to { transform: translate(10vmax, -8vmax) scale(0.9); } }
+  @keyframes intro-drift-c { to { transform: translate(-6vmax, 10vmax) scale(1.15); } }
+
+  /* Reduced motion: everything is simply in place. */
+  @media (prefers-reduced-motion: reduce) {
+    .intro *,
+    .intro :global(svg) {
+      animation: none !important;
+    }
+
+    .intro__aurora,
+    .intro__fade {
+      opacity: 1;
+    }
+
+    .intro__word,
+    .intro__drop,
+    .intro__photo :global(img) {
+      transform: none;
+    }
+  }
+</style>
