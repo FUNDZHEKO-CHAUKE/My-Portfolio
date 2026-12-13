@@ -1,0 +1,91 @@
+---
+// CV download section: a short pitch and buttons beside a preview of the CV.
+import Icon from "./Icon.astro";
+import { cv } from "../data/content";
+---
+
+<section id="cv" class="cv">
+  <div class="wrap cv__layout">
+    <div class="cv__text">
+      <p class="eyebrow" data-reveal>{cv.eyebrow}</p>
+      <h2 class="title" data-reveal style="--reveal-delay: 60ms">{cv.title}</h2>
+      <p class="lead" data-reveal style="--reveal-delay: 120ms">{cv.description}</p>
+      <div class="cv__actions" data-stagger style="--reveal-delay: 180ms">
+        <a class="btn btn--dark" href={cv.file} download={cv.download}>
+          <Icon name="arrow-down" />
+          {cv.downloadLabel}
+        </a>
+        <a class="btn btn--glass" href={cv.file} target="_blank" rel="noopener noreferrer">{cv.viewLabel}</a>
+      </div>
+      <p class="cv__meta" data-reveal style="--reveal-delay: 240ms">{cv.meta}</p>
+    </div>
+
+    <a class="cv__paper" href={cv.file} target="_blank" rel="noopener noreferrer" data-reveal="zoom" style="--reveal-delay: 120ms" aria-label={cv.viewLabel}>
+      <img src={cv.previewImage} alt={cv.previewAlt} width={cv.previewWidth} height={cv.previewHeight} loading="lazy" decoding="async" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .cv {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .cv__layout {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .cv__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .cv__meta {
+    margin: 1rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .cv__paper {
+    display: block;
+    justify-self: center;
+    width: min(100%, 24rem);
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+    background: var(--sage-soft);
+    box-shadow: var(--shadow-strong);
+    transform: rotate(1.5deg);
+    transition: transform 0.35s ease;
+  }
+
+  .cv__paper:hover,
+  .cv__paper:focus-visible {
+    transform: rotate(0deg) translateY(-4px);
+  }
+
+  .cv__paper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    background: var(--paper);
+  }
+
+  @media (min-width: 48rem) {
+    .cv__layout {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cv__paper {
+      transition: none;
+    }
+  }
+</style>

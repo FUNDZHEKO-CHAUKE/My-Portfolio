@@ -1,0 +1,14 @@
+# Fundzheko Chauke, Software Engineer
+
+Personal portfolio of Fundzheko Chauke, a software engineer (most experienced in backend development) and Computer Science graduate of TUT (Tshwane University of Technology), based in South Africa. Works with Python, FastAPI and PostgreSQL.
+
+## Main sections
+
+- Projects: CyberMail (email cybersecurity threat detection, including its Paystack billing module; live frontend at https://cybermail-frontend.onrender.com/) and EcoPack Store (demo shop with test-mode checkout, https://zesty-gecko-f74331.netlify.app/)
+- Experience: backend developer on a work-integrated learning placement at ICEP
+- Skills: Python, SQL, FastAPI, PostgreSQL
+- Certificates: AWS Academy Cloud Foundations, Python Programming (Africa Agility), TUT Future of Work Dialogue CPD certificate
+- CV: downloadable two-page PDF at /cv/Fundzheko-Chauke-CV.pdf
+- GitHub: https://github.com/FUNDZHEKO-CHAUKE
+- Email: fundzhekoc@gmail.com
+- LinkedIn: https://www.linkedin.com/in/fundzheko-chauke-b0b14528

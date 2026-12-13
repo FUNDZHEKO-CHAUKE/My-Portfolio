@@ -1,0 +1,125 @@
+---
+// Certificates section: a card per certificate with a thumbnail and a link.
+import { certificates } from "../data/content";
+---
+
+<section id="certificates" class="certs">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>{certificates.eyebrow}</p>
+    <h2 class="title" data-reveal style="--reveal-delay: 60ms">{certificates.title}</h2>
+    <p class="lead" data-reveal style="--reveal-delay: 120ms">{certificates.description}</p>
+
+    <ul class="certs__grid">
+      {
+        certificates.items.map((item, i) => (
+          <li class="certs__card" data-reveal style={`--reveal-delay: ${180 + i * 80}ms`}>
+            <a class="certs__thumb" href={item.href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src={item.image} alt={item.imageAlt} width="800" height="600" loading="lazy" decoding="async" />
+            </a>
+            <div class="certs__body">
+              <h3 class="certs__title">{item.title}</h3>
+              <p class="certs__issuer">{item.issuer}</p>
+              <p class="certs__detail">{item.detail}</p>
+              <a class="certs__link" href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.hrefLabel} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .certs {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .certs__grid {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+
+  .certs__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+
+  .certs__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-strong);
+  }
+
+  .certs__thumb {
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: #0b0d10;
+  }
+
+  .certs__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .certs__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem 1.25rem 1.4rem;
+    flex: 1;
+  }
+
+  .certs__title {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+
+  .certs__issuer {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--sage-text);
+  }
+
+  .certs__detail {
+    margin: 0.35rem 0 0.75rem;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .certs__link {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--sage-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .certs__link:hover {
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .certs__card {
+      transition: none;
+    }
+    .certs__card:hover {
+      transform: none;
+    }
+  }
+</style>
